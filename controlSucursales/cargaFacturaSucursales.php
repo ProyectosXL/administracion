@@ -37,7 +37,7 @@
     $sucursal = new Sucursal();
     $todosLosLocales = $sucursal->traerLocales(true);
 
-    // Solo los gastos marcados con factura en Control Egresos de Caja
+    // Solo los gastos marcados con factura y controlados en Control Egresos de Caja
     $data = $sucursal->traerGastosCajaSucursales($desde, $hasta, $selectSucursal[0], true);
     if (!is_array($data)) {
         $data = [];
@@ -127,7 +127,7 @@
                             <p>
                                 Lista los <strong>gastos de caja de una sucursal que tienen factura</strong> (llevan IVA) entre las fechas elegidas.
                                 Son los mismos egresos de <em>Control Egresos de Caja</em> (cuentas <code>5xxxxx</code>), pero solo los que
-                                tienen tildada la columna <strong>Factura</strong> en esa pantalla.
+                                tienen tildadas ambas columnas (<strong>Factura</strong> y <strong>Control</strong>) en esa pantalla.
                             </p>
                             <p>
                                 En Argentina los datos se leen directo de la base de la sucursal y se completan con el histórico ya replicado en central.
@@ -160,7 +160,7 @@
                             </ol>
                             <p class="info-note">
                                 <i class="bi bi-lightbulb"></i>
-                                Si un gasto con factura no aparece acá, revisá que tenga tildada la columna Factura en Control Egresos de Caja.
+                                Si un gasto con factura no aparece acá, revisá que tenga tildadas las columnas Factura y Control en Control Egresos de Caja.
                             </p>
                         </div>
                     </div>

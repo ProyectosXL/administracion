@@ -161,7 +161,7 @@
                             </ol>
                             <p class="info-note">
                                 <i class="bi bi-lightbulb"></i>
-                                Carga Factura Sucursales muestra únicamente los gastos que tienen tildada la columna Factura en esta pantalla.
+                                Carga Factura Sucursales muestra únicamente los gastos que tienen tildadas ambas columnas (<strong>Factura</strong> y <strong>Control</strong>) en esta pantalla.
                             </p>
                         </div>
                     </div>

@@ -140,8 +140,8 @@ class Sucursal
             $conexion = (isset($_SESSION['entorno']) && $_SESSION['entorno'] == 'suc_uy') ? $this->cid_uy : $this->conexion;
             
             // Verificamos si existe el registro
-            $sqlCheck = "SELECT COUNT(*) as count FROM RO_T_GASTOS_CAJA_SUCURSALES WHERE N_COMP = ? AND NRO_SUCURSAL = ? AND TIPO_COMP = ?";
-            $params = array($nroComprobante, $nroSucursal, $tipoComprobante);
+            $sqlCheck = "SELECT COUNT(*) as count FROM RO_T_GASTOS_CAJA_SUCURSALES WHERE N_COMP = ? AND NRO_SUCURSAL = ? AND TIPO_COMP = ? AND COD_CUENTA = ?";
+            $params = array($nroComprobante, $nroSucursal, $tipoComprobante, $codCuenta);
             $stmt = sqlsrv_query($conexion, $sqlCheck, $params);
             
             if ($stmt === false) {
@@ -152,8 +152,8 @@ class Sucursal
             
             if ($row['count'] > 0) {
                 // El registro existe, actualizamos
-                $sql = "UPDATE RO_T_GASTOS_CAJA_SUCURSALES SET FACTURA = ? WHERE N_COMP = ? AND NRO_SUCURSAL = ? AND TIPO_COMP = ?";
-                $params = array($factura, $nroComprobante, $nroSucursal, $tipoComprobante);
+                $sql = "UPDATE RO_T_GASTOS_CAJA_SUCURSALES SET FACTURA = ? WHERE N_COMP = ? AND NRO_SUCURSAL = ? AND TIPO_COMP = ? AND COD_CUENTA = ?";
+                $params = array($factura, $nroComprobante, $nroSucursal, $tipoComprobante, $codCuenta);
             } else {
             
                 $fechaSQL = DateTime::createFromFormat('d/m/Y', $fecha)->format('Y-m-d');
@@ -571,7 +571,7 @@ class Sucursal
                 AND c.NRO_SUCURSAL = '$sucursal'
                 WHERE a.FECHA BETWEEN '$desde' AND '$hasta' AND a.NRO_SUCURS = '$sucursal'";
 
-                if ($facturado == true) $sql .= " AND b.FACTURA = 1";
+                if ($facturado == true) $sql .= " AND b.FACTURA = 1 AND b.CONTROL = 1";
                 $sql .= " ORDER BY FECHA ASC;";
 
                 $stmt = sqlsrv_query($this->cid_uy, $sql);
@@ -660,6 +660,8 @@ class Sucursal
                     AND c.NRO_SUCURSAL = '$sucursalEsc'
             ";
 
+            if ($facturado == true) $sqlOQ .= " WHERE b.FACTURA = 1 AND b.CONTROL = 1";
+
             $resultado = [];
             $keysOQ    = [];
 
@@ -692,7 +694,7 @@ class Sucursal
                     AND c.NRO_SUCURSAL = '$sucursal'
                 WHERE a.FECHA BETWEEN '$desde' AND '$hasta' AND a.NRO_SUCURS = '$sucursal'";
 
-            if ($facturado == true) $sqlLK .= " AND b.FACTURA = 1";
+            if ($facturado == true) $sqlLK .= " AND b.FACTURA = 1 AND b.CONTROL = 1";
 
             $stmtLK = sqlsrv_query($this->conexion, $sqlLK);
             if ($stmtLK !== false) {
